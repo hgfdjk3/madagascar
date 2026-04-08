@@ -93,6 +93,16 @@ export const TableToolbar = ({
 
           <Divider orientation="vertical" h={16} my="auto" />
 
+          <Button 
+            variant="transparent" 
+            leftSection={<IconArrowAutofitWidth size={16} />}
+            className={classes.toolbarButton}
+          >
+            התאמת רוחב עמודות
+          </Button>
+
+          <Divider orientation="vertical" h={16} my="auto" />
+
           <Button
             variant="transparent"
             leftSection={<IconLayoutRows size={16} />}
