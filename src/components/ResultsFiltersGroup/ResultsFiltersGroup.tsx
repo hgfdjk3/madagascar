@@ -11,6 +11,7 @@ interface DatabaseOption {
 
 interface ResultsFiltersGroupProps {
   databaseOptions: DatabaseOption[];
+  databaseValue: string;
   layout: string;
   onLayoutChange: (value: string) => void;
   onDatabaseChange?: (value: string) => void;
@@ -18,6 +19,7 @@ interface ResultsFiltersGroupProps {
 
 export const ResultsFiltersGroup = ({
   databaseOptions,
+  databaseValue,
   layout,
   onLayoutChange,
   onDatabaseChange
@@ -27,6 +29,7 @@ export const ResultsFiltersGroup = ({
       <Flex justify="space-between" align="center" w="100%">
         <DatabaseSelection
           data={databaseOptions}
+          value={databaseValue}
           onChange={onDatabaseChange}
         />
         <LayoutToggle value={layout} onChange={onLayoutChange} />

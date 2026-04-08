@@ -16,10 +16,14 @@ export const ResultsTableView = ({ data }: ResultsTableViewProps) => {
   }, [data]);
 
   const [visibleColumns, setVisibleColumns] = useState<string[]>([]);
+  const [filteredCount, setFilteredCount] = useState(data.length);
+  const [groupBy, setGroupBy] = useState<string | null>(null);
 
   useEffect(() => {
-    if (visibleColumns.length === 0 && allColumns.length > 0) {
+    // Reset visible columns and grouping whenever the schema/columns change (indicates a database switch)
+    if (allColumns.length > 0) {
       setVisibleColumns(allColumns);
+      setGroupBy(null);
     }
   }, [allColumns]);
 
@@ -36,10 +40,18 @@ export const ResultsTableView = ({ data }: ResultsTableViewProps) => {
       <TableToolbar 
         columns={allColumns} 
         visibleColumns={visibleColumns} 
+        totalResults={filteredCount}
         onColumnToggle={handleColumnToggle} 
         onToggleFullscreen={toggle}
+        groupBy={groupBy}
+        onGroupByChange={setGroupBy}
       />
-      <DynamicTable data={data} visibleColumns={visibleColumns} />
+      <DynamicTable 
+        data={data} 
+        visibleColumns={visibleColumns} 
+        onFilteredCountChange={setFilteredCount} 
+        groupBy={groupBy}
+      />
     </Box>
   );
 };

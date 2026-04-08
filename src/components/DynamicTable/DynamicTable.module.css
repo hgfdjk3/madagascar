@@ -106,3 +106,18 @@
 .highlightRow {
   background-color: var(--mantine-color-madagascar-0);
 }
+
+.groupHeader {
+  background-color: var(--mantine-color-gray-1);
+  border-bottom: 2px solid var(--mantine-color-gray-3);
+  transition: background-color 0.2s ease;
+}
+
+.groupHeader:hover {
+  background-color: var(--mantine-color-gray-2);
+}
+
+.groupHeader td {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
