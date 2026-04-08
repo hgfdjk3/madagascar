@@ -1,0 +1,6 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--mantine-spacing-xl);
+  padding-bottom: var(--mantine-spacing-xl);
+}

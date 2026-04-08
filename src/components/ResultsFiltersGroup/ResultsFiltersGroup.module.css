@@ -1,0 +1,5 @@
+.container {
+  border-bottom: 1px solid var(--mantine-color-gray-1);
+  padding-bottom: var(--mantine-spacing-xs);
+  width: 100%;
+}

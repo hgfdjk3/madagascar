@@ -1,0 +1,18 @@
+.searchBtn {
+  background: linear-gradient(135deg, var(--mantine-color-madagascar-5) 0%, var(--mantine-color-madagascar-7) 100%);
+  color: var(--mantine-color-white);
+  height: 64px;
+  padding: 0 32px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--mantine-shadow-lg);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.searchBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(var(--mantine-color-madagascar-5-rgb), 0.3);
+}

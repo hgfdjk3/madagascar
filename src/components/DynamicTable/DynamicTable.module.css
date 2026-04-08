@@ -1,0 +1,108 @@
+.tableContainer {
+  border: 1px solid var(--mantine-color-gray-3);
+  /* border-radius: var(--mantine-radius-md); */
+  background-color: var(--mantine-color-white);
+}
+
+.headerRow {
+  background-color: var(--mantine-color-madagascar-7);
+}
+
+.headerCell {
+  color: var(--mantine-color-white);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid var(--mantine-color-madagascar-8);
+  text-align: center;
+  background-color: var(--mantine-color-madagascar-7);
+}
+
+.sortableHeader {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortableHeader:hover {
+  background-color: var(--mantine-color-madagascar-8);
+}
+
+.filterRow {
+  background-color: var(--mantine-color-gray-0);
+}
+
+.filterCell {
+  padding: 4px;
+  border-left: 1px solid var(--mantine-color-gray-2);
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+  background-color: var(--mantine-color-gray-0);
+}
+
+.filterWrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: var(--mantine-radius-sm);
+  background-color: transparent;
+  overflow: hidden;
+}
+
+.filterWrapper:focus-within {
+  border-color: var(--mantine-color-madagascar-filled);
+}
+
+.filterLabelWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  height: 24px;
+  background-color: var(--mantine-color-gray-0);
+  border-left: 1px solid var(--mantine-color-gray-3);
+  cursor: pointer;
+}
+
+.filterLabelWrapper:hover {
+  background-color: var(--mantine-color-gray-1);
+}
+
+.filterInput {
+  flex: 1;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 6px;
+}
+
+.row {
+  transition: background-color 150ms ease;
+}
+
+.row:hover {
+  background-color: var(--mantine-color-gray-0);
+}
+
+.cell {
+  border-left: 1px solid var(--mantine-color-gray-1);
+  color: var(--mantine-color-gray-7);
+}
+
+.colFixed15 {
+  width: 50px;
+  min-width: 50px;
+  max-width: 50px;
+}
+
+.dataCell {
+  width: 180px;
+  min-width: 180px;
+  max-width: 180px;
+}
+
+.indexCell {
+  background-color: var(--mantine-color-gray-0);
+  font-family: var(--mantine-font-family-mono);
+  font-size: 10px;
+  color: var(--mantine-color-gray-5);
+}
+
+.highlightRow {
+  background-color: var(--mantine-color-madagascar-0);
+}

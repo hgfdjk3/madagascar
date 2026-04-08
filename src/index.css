@@ -1,0 +1,85 @@
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+}
+
+.tectonic-gradient {
+    background: linear-gradient(135deg, var(--mantine-color-madagascar-5) 0%, var(--mantine-color-madagascar-7) 100%);
+}
+
+.search-bubble {
+    box-shadow: 0 25px 50px -12px rgba(var(--mantine-color-madagascar-5-rgb), 0.15), 0 0 0 1px rgba(var(--mantine-color-madagascar-5-rgb), 0.05);
+}
+
+.search-bubble:focus-within {
+    box-shadow: 0 30px 60px -15px rgba(var(--mantine-color-madagascar-5-rgb), 0.25), 0 0 0 2px rgba(var(--mantine-color-madagascar-5-rgb), 0.1);
+}
+
+.bubbly-btn {
+    border-radius: 9999px;
+    background-color: var(--mantine-color-gray-0);
+    border: 1px solid transparent;
+    transition: all 0.2s ease-in-out;
+    white-space: nowrap;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bubbly-btn:hover {
+    background-color: var(--mantine-color-gray-1);
+    border-color: var(--mantine-color-gray-3);
+}
+
+.db-chip {
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background-color: var(--mantine-color-gray-1);
+    color: var(--mantine-color-dark-4);
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.db-chip:hover {
+    background-color: var(--mantine-color-gray-2);
+}
+
+.db-chip.active {
+    background-color: var(--mantine-color-madagascar-5);
+    color: var(--mantine-color-white);
+}
+
+.madagascar-title {
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    color: var(--mantine-color-madagascar-5);
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.bg-pattern-grid {
+    background-image: radial-gradient(var(--mantine-color-madagascar-5) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.bg-pattern-cubes {
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+}

@@ -1,0 +1,35 @@
+.header {
+  height: 56px;
+  background-color: var(--mantine-color-madagascar-5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--mantine-shadow-sm);
+}
+
+.activeLink {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  color: var(--mantine-color-white);
+  font-weight: 700;
+  font-size: 14px;
+  border-bottom: 2px solid var(--mantine-color-white);
+  margin-top: -2px;
+}
+
+.link {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  color: var(--mantine-color-white);
+  font-weight: 700;
+  font-size: 14px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.link:hover {
+  opacity: 1;
+}

@@ -1,0 +1,36 @@
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 8px;
+  z-index: 200;
+  background-color: var(--mantine-color-white);
+  border: 1px solid var(--mantine-color-gray-2);
+  overflow: hidden;
+  padding: 8px 0;
+}
+
+.suggestionHeader {
+  border-bottom: 1px solid var(--mantine-color-gray-1);
+  margin-bottom: 4px;
+}
+
+.suggestionItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+
+.suggestionItem:hover {
+  background-color: var(--mantine-color-gray-0);
+}
+
+.suggestionItem span,
+.suggestionItem svg {
+  color: var(--mantine-color-madagascar-5);
+}

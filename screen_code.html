@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#edfcfc",
+              "primary-fixed": "#e1e0ff",
+              "inverse-on-surface": "#e5f4f4",
+              "tertiary-fixed-dim": "#c1c1ff",
+              "tertiary": "#4846e1",
+              "surface-container": "#e2f1f1",
+              "surface-container-lowest": "#ffffff",
+              "background": "#edfcfc",
+              "on-tertiary-fixed-variant": "#2e26ca",
+              "error-container": "#ffdad6",
+              "on-tertiary-fixed": "#09006b",
+              "on-primary-fixed-variant": "#3e417d",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#3e417d",
+              "on-secondary-fixed": "#001e2d",
+              "surface-container-low": "#e8f7f7",
+              "secondary-fixed": "#c8e7fe",
+              "primary-fixed-dim": "#c0c1ff",
+              "on-error": "#ffffff",
+              "on-primary-fixed": "#11124f",
+              "surface-container-highest": "#d6e5e5",
+              "error": "#ba1a1a",
+              "tertiary-fixed": "#e1dfff",
+              "surface-container-high": "#dcebeb",
+              "on-surface": "#111e1e",
+              "secondary": "#446275",
+              "outline-variant": "#b1cbd0",
+              "tertiary-container": "#e1dfff",
+              "on-secondary-fixed-variant": "#2c4a5d",
+              "secondary-container": "#c8e7fe",
+              "on-primary": "#ffffff",
+              "inverse-primary": "#c0c1ff",
+              "on-tertiary-container": "#2e26ca",
+              "on-surface-variant": "#334b4f",
+              "primary-container": "#e1e0ff",
+              "on-secondary-container": "#2c4a5d",
+              "surface-dim": "#cedddd",
+              "secondary-fixed-dim": "#accbe1",
+              "on-background": "#111e1e",
+              "primary": "#565996",
+              "surface-bright": "#edfcfc",
+              "outline": "#637b80",
+              "on-error-container": "#93000a",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#d6e5e5",
+              "surface-tint": "#565996",
+              "inverse-surface": "#253333"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "1.5rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .tectonic-gradient {
+            background: linear-gradient(135deg, #565996 0%, #3e417d 100%);
+        }
+        .search-bubble {
+            box-shadow: 0 25px 50px -12px rgba(86, 89, 150, 0.15), 0 0 0 1px rgba(86, 89, 150, 0.05);
+        }
+        .search-bubble:focus-within {
+            box-shadow: 0 30px 60px -15px rgba(86, 89, 150, 0.25), 0 0 0 2px rgba(86, 89, 150, 0.1);
+        }
+        .bubbly-btn {
+            border-radius: 9999px;
+            background-color: #f1f8f8;
+            border: 1px solid transparent;
+            transition: all 0.2s ease-in-out;
+            white-space: nowrap;
+        }
+        .bubbly-btn:hover {
+            background-color: #e2f1f1;
+            border-color: rgba(177, 203, 208, 0.4);
+        }
+        .db-chip {
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background-color: #e2f1f1;
+            color: #334b4f;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        .db-chip:hover {
+            background-color: #d6e5e5;
+        }
+        .db-chip.active {
+            background-color: #565996;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-12 h-16 bg-primary shadow-lg">
+<nav class="flex items-center gap-10 relative w-full h-full">
+<!-- Active Home Link -->
+<a class="text-white border-b-2 border-white font-bold text-lg transition-all duration-200 ease-in-out z-10 pb-2" href="#">
+                דף הבית
+            </a>
+<!-- Inactive Links -->
+<a class="text-white/80 hover:text-white transition-colors duration-200 ease-in-out font-medium text-lg border-b border-transparent hover:border-white/30 pb-2" href="#">
+                כמוסות
+            </a>
+<a class="text-white/80 hover:text-white transition-colors duration-200 ease-in-out font-medium text-lg border-b border-transparent hover:border-white/30 pb-2" href="#">
+                התראות
+            </a>
+<a class="text-white/80 hover:text-white transition-colors duration-200 ease-in-out font-medium text-lg border-b border-transparent hover:border-white/30 pb-2" href="#">
+                סטטוס מאגרים
+            </a>
+<!-- Full width white line starting from active indicator -->
+<div class="absolute left-0 right-0 h-[1px] bg-white/20 -mx-12 bottom-[14px]"></div>
+</nav>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col pt-16">
+<!-- Top Section -->
+<section class="h-[52%] flex flex-col items-center justify-center px-4">
+<!-- Brand Logo -->
+<div class="mb-4 text-center">
+<h1 class="text-7xl md:text-8xl lg:text-9xl font-black text-primary tracking-tighter uppercase font-headline">
+                    MADAGASCAR
+                </h1>
+</div>
+<!-- Search Section -->
+<div class="w-full max-w-7xl flex flex-col items-center gap-6 mt-[20px]">
+<!-- Search Row Group -->
+<div class="w-full">
+<!-- DB Select Row (Moved above Search Row) -->
+<div class="w-full flex items-center gap-3 px-4 mb-2 justify-start">
+<span class="text-sm font-bold text-on-surface-variant">שם מאגר:</span>
+<div class="flex gap-2">
+<button class="db-chip active text-sm">LAHA</button>
+<button class="db-chip text-sm">QOIQ</button>
+<button class="db-chip text-sm">MAMO</button>
+<button class="db-chip text-sm">VANS</button>
+<button class="db-chip text-sm">XORI</button>
+</div>
+</div>
+<!-- Search Row -->
+<div class="flex items-center gap-4 w-full relative">
+<!-- Professional Search Bar Container -->
+<div class="flex-grow relative">
+<div class="search-bubble bg-surface-container-lowest border border-outline-variant/30 rounded-full h-16 flex items-center px-2 group transition-all duration-300">
+<div class="flex items-center gap-1 w-full h-full">
+<!-- Main Text Input -->
+<div class="flex-grow flex items-center px-6 h-full gap-3">
+<input class="w-full bg-transparent border-none focus:ring-0 text-lg text-on-surface placeholder:text-outline/40 font-medium" placeholder="הקלד כאן לחיפוש..." type="text" value="מונחים רפואיים"/>
+</div>
+<div class="w-px h-6 bg-outline-variant/20 mx-1"></div>
+<!-- Advanced Search Button -->
+<button class="bubbly-btn flex items-center gap-1.5 px-6 h-12 mr-1">
+<span class="material-symbols-outlined text-secondary text-lg">tune</span>
+<span class="text-sm font-bold text-on-surface-variant whitespace-nowrap">חיפוש מתקדם</span>
+</button>
+</div>
+</div>
+<!-- Dropdown Suggestions Panel -->
+<div class="absolute top-full left-0 right-0 mt-2 bg-surface-container-lowest border border-outline-variant/30 rounded-2xl shadow-xl z-20 py-2 overflow-hidden">
+<div class="px-4 py-2 text-xs font-bold text-outline uppercase tracking-wider border-b border-outline-variant/10">
+<div class="flex items-center gap-1 font-bold">
+<span class="text-sm font-bold text-on-surface-variant">כמוסות מילים</span>
+</div>
+</div>
+<button class="w-full flex items-center gap-3 py-1.5 px-4 hover:bg-surface-container-low transition-colors text-right border-b border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-xl">science</span>
+<span class="text-base font-medium text-on-surface">כמוסת מונחים רפואיים א'</span>
+</button>
+<button class="w-full flex items-center gap-3 py-1.5 px-4 hover:bg-surface-container-low transition-colors text-right border-b border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-xl">science</span>
+<span class="text-base font-medium text-on-surface">כמוסת מונחים רפואיים ב'</span>
+</button>
+<button class="w-full flex items-center gap-3 py-1.5 px-4 hover:bg-surface-container-low transition-colors text-right">
+<span class="material-symbols-outlined text-primary text-xl">science</span>
+<span class="text-base font-medium text-on-surface">כמוסת מונחים רפואיים - קרדיולוגיה</span>
+</button>
+</div>
+</div>
+<!-- Action Button -->
+<button class="tectonic-gradient text-on-primary h-16 px-10 rounded-full text-lg font-bold shadow-lg hover:shadow-2xl transform hover:-translate-y-1 active:translate-y-0 transition-all duration-300 tracking-tight flex items-center gap-3 shrink-0 h-12 px-8">
+<span>בואו נחפש</span>
+<span class="material-symbols-outlined text-2xl font-bold">arrow_back</span>
+</button>
+</div>
+</div>
+<!-- New Action Buttons Row -->
+<div class="flex gap-4">
+<button class="bubbly-btn flex items-center gap-2 px-6 h-10 border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-xl">science</span>
+<span class="text-sm font-bold text-on-surface-variant">יצירת כמוסה</span>
+</button>
+<button class="bubbly-btn flex items-center gap-2 px-6 h-10 border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-xl">notifications</span>
+<span class="text-sm font-bold text-on-surface-variant">יצירת התראה</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Section -->
+<section class="h-[48%] px-4 pb-10">
+<div class="w-full h-full max-w-5xl mx-auto bg-[#f4f7f7] rounded-t-[2.5rem] p-6 border-t border-x border-outline-variant/10 shadow-inner flex flex-col">
+<!-- Tabs -->
+<div class="flex items-center w-full mb-4 border-b border-outline-variant/20">
+<button class="flex-1 relative pb-3 font-bold text-xl text-primary transition-all duration-200 group text-center flex flex-col justify-center">
+                        חיפושים שמורים
+                        <div class="absolute bottom-0 left-0 right-0 h-1 bg-primary rounded-full"></div>
+</button>
+<button class="flex-1 pb-3 text-xl text-secondary hover:text-primary transition-all duration-200 text-center font-bold">
+                        חיפושים אחרונים
+                    </button>
+</div>
+<!-- Filters -->
+<div class="flex gap-4 mb-4">
+<div class="flex-1 relative group bg-surface-container-lowest/50 border border-outline-variant/10 rounded-lg focus-within:ring-1 focus-within:ring-primary/10 focus-within:border-primary/30 transition-all px-3 py-1 flex flex-col justify-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline-variant/60 text-lg transition-colors group-focus-within:text-primary" style="font-variation-settings: 'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 24;">search</span>
+<input class="w-full h-6 bg-transparent border-none focus:ring-0 transition-all outline-none text-[13px] placeholder:text-outline-variant/50 p-0 font-semibold placeholder:font-semibold" placeholder="שם חיפוש שימור..." type="text"/>
+</div>
+</div>
+<div class="flex-1 relative group bg-surface-container-lowest/50 border border-outline-variant/10 rounded-lg focus-within:ring-1 focus-within:ring-primary/10 focus-within:border-primary/30 transition-all px-3 py-1 flex flex-col justify-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline-variant/60 text-lg transition-colors group-focus-within:text-primary" style="font-variation-settings: 'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 24;">person</span>
+<input class="w-full h-6 bg-transparent border-none focus:ring-0 transition-all outline-none text-[13px] placeholder:text-outline-variant/50 p-0 font-semibold placeholder:font-semibold" placeholder="שם משתמש..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Table -->
+<div class="flex-grow overflow-y-auto rounded-2xl bg-surface-container-lowest border border-outline-variant/20 shadow-sm">
+<table class="w-full text-right border-collapse">
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="py-2 px-6">
+<div class="flex items-center gap-3">
+<button class="text-yellow-500 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+</button>
+<span class="font-semibold text-on-surface text-base">מעקב קבוצות עניין מיוחדות</span>
+</div>
+</td>
+<td class="py-2 px-6 text-on-surface-variant text-sm">איתי לוי</td>
+<td class="py-2 px-6 text-on-surface-variant text-sm">29/04/2024</td>
+<td class="py-2 px-6">
+<div class="flex justify-end items-center gap-3">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<button class="w-8 h-8 rounded-full tectonic-gradient flex items-center justify-center shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-base">arrow_back</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="py-2 px-6">
+<div class="flex items-center gap-3">
+<button class="text-yellow-500 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+</button>
+<span class="font-semibold text-on-surface text-base">פרויקט מדגסקר - שלב א'</span>
+</div>
+</td>
+<td class="py-2 px-6 text-on-surface-variant text-sm">רוני אברהם</td>
+<td class="py-2 px-6 text-on-surface-variant text-sm">20/05/2024</td>
+<td class="py-2 px-6">
+<div class="flex justify-end items-center gap-3">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<button class="w-8 h-8 rounded-full tectonic-gradient flex items-center justify-center shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-base">arrow_back</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="py-2 px-6">
+<div class="flex items-center gap-3">
+<button class="text-outline-variant hover:text-yellow-400 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0">star</span>
+</button>
+<span class="font-semibold text-on-surface text-base">חקירת דפוסי נדידה 2024</span>
+</div>
+</td>
+<td class="py-2 px-6 text-on-surface-variant text-sm">ישראל ישראלי</td>
+<td class="py-2 px-6 text-on-surface-variant text-sm">12/05/2024</td>
+<td class="py-2 px-6">
+<div class="flex justify-end items-center gap-3">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<button class="w-8 h-8 rounded-full tectonic-gradient flex items-center justify-center shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-base">arrow_back</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="py-2 px-6">
+<div class="flex items-center gap-3">
+<button class="text-outline-variant hover:text-yellow-400 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0">star</span>
+</button>
+<span class="font-semibold text-on-surface text-base">ניתוח פעילות חוצת גבולות</span>
+</div>
+</td>
+<td class="py-2 px-6 text-on-surface-variant text-sm">דנה כהן</td>
+<td class="py-2 px-6 text-on-surface-variant text-sm">08/05/2024</td>
+<td class="py-2 px-6">
+<div class="flex justify-end items-center gap-3">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<button class="w-8 h-8 rounded-full tectonic-gradient flex items-center justify-center shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-base">arrow_back</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="py-2 px-6">
+<div class="flex items-center gap-3">
+<button class="text-outline-variant hover:text-yellow-400 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0">star</span>
+</button>
+<span class="font-semibold text-on-surface text-base">ניטור תשתיות קריטיות</span>
+</div>
+</td>
+<td class="py-2 px-6 text-on-surface-variant text-sm">יוסי חדד</td>
+<td class="py-2 px-6 text-on-surface-variant text-sm">01/05/2024</td>
+<td class="py-2 px-6">
+<div class="flex justify-end items-center gap-3">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<button class="w-8 h-8 rounded-full tectonic-gradient flex items-center justify-center shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-base">arrow_back</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+<!-- Visual Decorative Elements -->
+<div class="fixed bottom-0 right-0 w-64 h-64 opacity-[0.03] pointer-events-none" data-alt="faint tectonic grid pattern" style="background-image: radial-gradient(#565996 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="fixed inset-0 z-[-1] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.015] pointer-events-none"></div>
+</body></html>

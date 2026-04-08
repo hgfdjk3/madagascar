@@ -1,0 +1,21 @@
+.tag {
+  background-color: var(--mantine-color-gray-0);
+  border: 1px solid var(--mantine-color-gray-1);
+  padding: 4px 12px;
+  border-radius: var(--mantine-radius-xl);
+  color: var(--mantine-color-gray-7);
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+}
+
+.closeIcon {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.closeIcon:hover {
+  opacity: 1;
+  color: var(--mantine-color-red-6);
+}

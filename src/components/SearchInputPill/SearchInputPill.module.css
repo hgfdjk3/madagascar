@@ -1,0 +1,43 @@
+.searchBar {
+  flex: 1;
+  height: 40px;
+  background-color: var(--mantine-color-white);
+  border: 1px solid var(--mantine-color-gray-2);
+  border-radius: var(--mantine-radius-xl);
+  box-shadow: var(--mantine-shadow-xs);
+  overflow: hidden;
+}
+
+.input {
+  flex: 1;
+  height: 100%;
+}
+
+.input :global(input) {
+  height: 100%;
+  font-size: 13px;
+  padding-right: 12px;
+}
+
+.divider {
+  width: 1px;
+  height: 16px;
+  background-color: var(--mantine-color-gray-2);
+}
+
+.advancedBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  background-color: #f0f7f7;
+  color: var(--mantine-color-madagascar-5);
+  border-radius: var(--mantine-radius-xl);
+  height: 28px;
+  margin-left: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.advancedBtn:hover {
+  background-color: #e6f1f1;
+}

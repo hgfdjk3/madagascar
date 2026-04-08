@@ -1,0 +1,9 @@
+.brandLogo {
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 900;
+  color: var(--mantine-color-madagascar-5);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}

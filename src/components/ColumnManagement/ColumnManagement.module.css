@@ -1,0 +1,47 @@
+.dropdown {
+    border-radius: var(--mantine-radius-md);
+    border: 1px solid var(--mantine-color-gray-2);
+    box-shadow: var(--mantine-shadow-lg);
+    background-color: var(--mantine-color-white);
+}
+
+.searchInput input {
+    background-color: var(--mantine-color-gray-0);
+    border: 1px solid var(--mantine-color-gray-2);
+}
+
+.searchInput input:focus {
+    border-color: var(--mantine-color-madagascar-5);
+}
+
+.columnList {
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: var(--mantine-spacing-xs);
+}
+
+.checkbox {
+    cursor: pointer;
+}
+
+.checkbox:hover {
+    background-color: var(--mantine-color-gray-0);
+}
+
+/* Custom scrollbar for the column list */
+.columnList::-webkit-scrollbar {
+    width: 6px;
+}
+
+.columnList::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.columnList::-webkit-scrollbar-thumb {
+    background: var(--mantine-color-gray-3);
+    border-radius: var(--mantine-radius-xl);
+}
+
+.columnList::-webkit-scrollbar-thumb:hover {
+    background: var(--mantine-color-gray-4);
+}

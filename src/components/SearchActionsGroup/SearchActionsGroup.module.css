@@ -1,0 +1,17 @@
+.mainButton {
+  background-color: var(--mantine-color-madagascar-5);
+  color: var(--mantine-color-white);
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--mantine-radius-xl);
+  font-weight: 700;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.mainButton:hover {
+  opacity: 0.9;
+}
