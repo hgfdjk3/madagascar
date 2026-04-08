@@ -18,12 +18,20 @@ export const ResultsTableView = ({ data }: ResultsTableViewProps) => {
   const [visibleColumns, setVisibleColumns] = useState<string[]>([]);
   const [filteredCount, setFilteredCount] = useState(data.length);
   const [groupBy, setGroupBy] = useState<string | null>(null);
+  const [isResizingMode, setIsResizingMode] = useState(false);
+  const [columnWidths, setColumnWidths] = useState<Record<string, number>>({});
 
   useEffect(() => {
     // Reset visible columns and grouping whenever the schema/columns change (indicates a database switch)
     if (allColumns.length > 0) {
       setVisibleColumns(allColumns);
       setGroupBy(null);
+      // Initialize widths
+      const initialWidths: Record<string, number> = {};
+      allColumns.forEach(col => {
+        initialWidths[col] = 180;
+      });
+      setColumnWidths(initialWidths);
     }
   }, [allColumns]);
 
@@ -33,6 +41,10 @@ export const ResultsTableView = ({ data }: ResultsTableViewProps) => {
         ? prev.filter(c => c !== column) 
         : [...prev, column]
     );
+  };
+
+  const handleWidthChange = (column: string, width: number) => {
+    setColumnWidths(prev => ({ ...prev, [column]: width }));
   };
 
   return (
@@ -45,12 +57,17 @@ export const ResultsTableView = ({ data }: ResultsTableViewProps) => {
         onToggleFullscreen={toggle}
         groupBy={groupBy}
         onGroupByChange={setGroupBy}
+        isResizingMode={isResizingMode}
+        onToggleResizingMode={() => setIsResizingMode(!isResizingMode)}
       />
       <DynamicTable 
         data={data} 
         visibleColumns={visibleColumns} 
         onFilteredCountChange={setFilteredCount} 
         groupBy={groupBy}
+        isResizingMode={isResizingMode}
+        columnWidths={columnWidths}
+        onWidthChange={handleWidthChange}
       />
     </Box>
   );

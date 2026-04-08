@@ -1,39 +1,61 @@
 .tableContainer {
-  border: 1px solid var(--mantine-color-gray-3);
+  /* border: 1px solid var(--mantine-color-gray-3); */
   /* border-radius: var(--mantine-radius-md); */
   background-color: var(--mantine-color-white);
+  --table-border: var(--mantine-color-gray-2);
+  --header-bg: linear-gradient(180deg, var(--mantine-color-madagascar-7) 0%, var(--mantine-color-madagascar-8) 100%);
+  --header-text: var(--mantine-color-white);
+  --filter-bg: var(--mantine-color-gray-0);
+  --row-hover: var(--mantine-color-gray-0);
+  --accent-color: var(--mantine-color-madagascar-filled);
+}
+
+.table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.thead {
+  z-index: 20;
 }
 
 .headerRow {
-  background-color: var(--mantine-color-madagascar-7);
+  background: var(--header-bg);
 }
 
 .headerCell {
-  color: var(--mantine-color-white);
+  color: var(--header-text);
   border-left: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 2px solid var(--mantine-color-madagascar-8);
+  border-bottom: 2px solid var(--mantine-color-madagascar-9);
   text-align: center;
+  padding: 8px !important;
+  position: relative;
+  white-space: nowrap;
+  overflow: visible;
   background-color: var(--mantine-color-madagascar-7);
 }
 
 .sortableHeader {
   cursor: pointer;
   user-select: none;
+  transition: background-color 0.2s ease;
 }
 
 .sortableHeader:hover {
-  background-color: var(--mantine-color-madagascar-8);
+  background-color: rgba(0, 0, 0, 0.1);
 }
 
 .filterRow {
-  background-color: var(--mantine-color-gray-0);
+  background-color: var(--filter-bg);
 }
 
 .filterCell {
-  padding: 4px;
+  padding: 6px 4px !important;
   border-left: 1px solid var(--mantine-color-gray-2);
   border-bottom: 1px solid var(--mantine-color-gray-3);
-  background-color: var(--mantine-color-gray-0);
+  background-color: var(--filter-bg);
 }
 
 .filterWrapper {
@@ -41,23 +63,27 @@
   align-items: center;
   border: 1px solid var(--mantine-color-gray-3);
   border-radius: var(--mantine-radius-sm);
-  background-color: transparent;
+  background-color: var(--mantine-color-white);
   overflow: hidden;
+  height: 28px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .filterWrapper:focus-within {
-  border-color: var(--mantine-color-madagascar-filled);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
 }
 
 .filterLabelWrapper {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 6px;
-  height: 24px;
+  padding: 0 8px;
+  height: 100%;
   background-color: var(--mantine-color-gray-0);
   border-left: 1px solid var(--mantine-color-gray-3);
   cursor: pointer;
+  user-select: none;
 }
 
 .filterLabelWrapper:hover {
@@ -66,9 +92,15 @@
 
 .filterInput {
   flex: 1;
-  height: 24px;
-  min-height: 24px;
-  padding: 0 6px;
+  height: 100%;
+}
+
+.filterInput :global(.mantine-TextInput-input) {
+  height: 100%;
+  padding: 0 8px;
+  font-size: var(--mantine-font-size-xs);
+  border: none;
+  background: transparent;
 }
 
 .row {
@@ -76,31 +108,30 @@
 }
 
 .row:hover {
-  background-color: var(--mantine-color-gray-0);
+  background-color: var(--row-hover);
 }
 
 .cell {
   border-left: 1px solid var(--mantine-color-gray-1);
-  color: var(--mantine-color-gray-7);
+  border-bottom: 1px solid var(--mantine-color-gray-1);
+  color: var(--mantine-color-gray-8);
+  padding: 8px !important;
+  overflow: hidden;
+  position: relative;
 }
 
 .colFixed15 {
-  width: 50px;
-  min-width: 50px;
-  max-width: 50px;
-}
-
-.dataCell {
-  width: 180px;
-  min-width: 180px;
-  max-width: 180px;
+  width: 60px !important;
+  min-width: 60px !important;
+  max-width: 60px !important;
 }
 
 .indexCell {
   background-color: var(--mantine-color-gray-0);
   font-family: var(--mantine-font-family-mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--mantine-color-gray-5);
+  text-align: center;
 }
 
 .highlightRow {
@@ -117,7 +148,40 @@
   background-color: var(--mantine-color-gray-2);
 }
 
-.groupHeader td {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
+.resizeHandle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  cursor: col-resize;
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+  z-index: 100;
+}
+
+.resizeHandle::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0;
+  height: 100%;
+  width: 1.5px;
+  background-color: var(--accent-color);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.resizeHandle:hover::after,
+.resizing::after {
+  opacity: 0.4;
+}
+
+.headerCell .resizeHandle::after {
+  opacity: 0.6;
+}
+
+.resizeHandle:hover,
+.resizing {
+  background-color: rgba(var(--mantine-color-madagascar-filled-rgb), 0.05);
 }

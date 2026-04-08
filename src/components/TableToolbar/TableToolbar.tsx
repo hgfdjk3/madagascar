@@ -19,6 +19,8 @@ interface TableToolbarProps {
   onToggleFullscreen?: () => void;
   groupBy: string | null;
   onGroupByChange: (column: string | null) => void;
+  isResizingMode: boolean;
+  onToggleResizingMode: () => void;
 }
 
 export const TableToolbar = ({
@@ -29,6 +31,8 @@ export const TableToolbar = ({
   onToggleFullscreen,
   groupBy,
   onGroupByChange,
+  isResizingMode,
+  onToggleResizingMode,
 }: TableToolbarProps) => {
   return (
     <Box className={classes.toolbar}>
@@ -94,9 +98,10 @@ export const TableToolbar = ({
           <Divider orientation="vertical" h={16} my="auto" />
 
           <Button 
-            variant="transparent" 
+            variant={isResizingMode ? "filled" : "transparent"} 
             leftSection={<IconArrowAutofitWidth size={16} />}
             className={classes.toolbarButton}
+            onClick={onToggleResizingMode}
           >
             התאמת רוחב עמודות
           </Button>
