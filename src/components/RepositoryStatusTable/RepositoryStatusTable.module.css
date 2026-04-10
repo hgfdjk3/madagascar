@@ -1,0 +1,67 @@
+.container {
+  width: 100%;
+}
+
+.searchInput {
+  max-width: 400px;
+}
+
+.searchInput :global(.mantine-TextInput-input) {
+  background-color: var(--mantine-color-white);
+  border-color: var(--mantine-color-gray-2);
+}
+
+.searchInput :global(.mantine-TextInput-input:focus) {
+  border-color: var(--mantine-color-madagascar-5);
+}
+
+.paper {
+  overflow: hidden;
+  border-color: var(--mantine-color-gray-2);
+}
+
+.thead {
+  background-color: var(--mantine-color-gray-0);
+}
+
+.th {
+  padding: 0 !important;
+  border-bottom: 2px solid var(--mantine-color-gray-2) !important;
+}
+
+.control {
+  width: 100%;
+  padding: 10px 16px;
+  color: var(--mantine-color-madagascar-7);
+  transition: background-color 150ms ease;
+}
+
+.control:hover {
+  background-color: var(--mantine-color-gray-1);
+}
+
+.icon {
+  width: 21px;
+  height: 21px;
+  border-radius: 4px;
+}
+
+.row {
+  transition: background-color 150ms ease;
+}
+
+.row:hover {
+  background-color: var(--mantine-color-gray-1);
+}
+
+.row td {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  background-color: var(--mantine-color-white);
+  font-size: var(--mantine-font-size-sm);
+  border-bottom: 1px solid var(--mantine-color-gray-1);
+}
+
+.tabularNums {
+  font-feature-settings: "tnum";
+}

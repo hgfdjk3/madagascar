@@ -1,32 +1,29 @@
-import { Container, Flex, UnstyledButton, Text, Box } from '@mantine/core';
+import { Container, Flex, Text, Box } from '@mantine/core';
+import { NavLink } from 'react-router-dom';
+import { BrandLogo } from '../BrandLogo/BrandLogo';
 import classes from './Navigation.module.css';
 
 export const Navigation = () => {
     return (
         <header className={classes.header}>
-            <Container size="xl" h={64}>
-                <Flex align="center" h="100%" gap={40} pos="relative">
-                    <UnstyledButton className={classes.activeLink}>
-                        <Text fw={700} size="lg" c="white">
+            <Container size="xl" className={classes.container}>
+                <Flex className={classes.navFlex}>
+                    <Flex className={classes.linksFlex}>
+                        <NavLink to="/" className={({ isActive }) => isActive ? classes.activeLink : classes.link}>
                             דף הבית
-                        </Text>
-                    </UnstyledButton>
-                    <UnstyledButton className={classes.link}>
-                        <Text fw={500} size="lg" c="white" opacity={0.8}>
+                        </NavLink>
+                        <NavLink to="/capsules" className={({ isActive }) => isActive ? classes.activeLink : classes.link}>
                             כמוסות
-                        </Text>
-                    </UnstyledButton>
-                    <UnstyledButton className={classes.link}>
-                        <Text fw={500} size="lg" c="white" opacity={0.8}>
+                        </NavLink>
+                        <NavLink to="/alerts" className={({ isActive }) => isActive ? classes.activeLink : classes.link}>
                             התראות
-                        </Text>
-                    </UnstyledButton>
-                    <UnstyledButton className={classes.link}>
-                        <Text fw={500} size="lg" c="white" opacity={0.8}>
+                        </NavLink>
+                        <NavLink to="/status" className={({ isActive }) => isActive ? classes.activeLink : classes.link}>
                             סטטוס מאגרים
-                        </Text>
-                    </UnstyledButton>
-                    <Box className={classes.line} />
+                        </NavLink>
+                    </Flex>
+                    
+                    <BrandLogo title="Madagascar V42" className={classes.brand} />
                 </Flex>
             </Container>
         </header>

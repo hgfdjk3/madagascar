@@ -1,0 +1,47 @@
+.badge {
+  border-radius: var(--mantine-radius-md);
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--mantine-shadow-xs);
+  border-style: solid;
+  border-width: 1px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.badge[data-status="active"] {
+  background-color: var(--mantine-color-teal-0);
+  color: var(--mantine-color-teal-9);
+  border-color: var(--mantine-color-teal-2);
+}
+.badge[data-status="active"] .dot {
+  background-color: var(--mantine-color-teal-6);
+}
+
+.badge[data-status="pending"] {
+  background-color: var(--mantine-color-blue-0);
+  color: var(--mantine-color-blue-9);
+  border-color: var(--mantine-color-blue-2);
+}
+.badge[data-status="pending"] .dot {
+  background-color: var(--mantine-color-blue-6);
+}
+
+.badge[data-status="error"] {
+  background-color: var(--mantine-color-red-0);
+  color: var(--mantine-color-red-9);
+  border-color: var(--mantine-color-red-2);
+}
+.badge[data-status="error"] .dot {
+  background-color: var(--mantine-color-red-6);
+}
