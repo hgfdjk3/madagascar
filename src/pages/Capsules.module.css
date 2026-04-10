@@ -1,0 +1,38 @@
+.page {
+  background-color: #fafafa;
+  min-height: 100vh;
+  color: var(--mantine-color-dark-9);
+}
+
+.searchContainer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 40px;
+  gap: var(--mantine-spacing-md);
+  padding: 0 var(--mantine-spacing-xl);
+}
+
+.addBtn {
+  background: linear-gradient(to right, #3e417c, #565996);
+  color: var(--mantine-color-white);
+  padding: 12px 32px;
+  border-radius: 9999px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--mantine-shadow-lg);
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.addBtn:hover {
+  box-shadow: var(--mantine-shadow-xl);
+  transform: scale(1.02);
+}
+
+.addBtn:active {
+  transform: scale(0.95);
+}

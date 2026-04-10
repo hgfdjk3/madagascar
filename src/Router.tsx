@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { HomePage } from './pages/Home.page';
 import { SearchResultsPage } from './pages/SearchResults.page';
 import { RepositoryStatusPage } from './pages/RepositoryStatus.page';
+import { CapsulesPage } from './pages/Capsules.page';
 
 const router = createBrowserRouter([
   {
@@ -11,6 +12,10 @@ const router = createBrowserRouter([
   {
     path: '/results',
     element: <SearchResultsPage />,
+  },
+  {
+    path: '/capsules',
+    element: <CapsulesPage />,
   },
   {
     path: '/status',

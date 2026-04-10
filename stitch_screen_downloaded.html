@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#c0ab50",
+                    "surface-container-low": "#f8f9fa",
+                    "background": "#ffffff",
+                    "outline-variant": "#c7c5d1",
+                    "tertiary-fixed-dim": "#dcc668",
+                    "surface-bright": "#ffffff",
+                    "surface-container-high": "#f1f3f4",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#bfc1ff",
+                    "on-tertiary-fixed": "#221b00",
+                    "secondary": "#446275",
+                    "outline": "#777681",
+                    "surface-dim": "#f1f3f4",
+                    "tertiary": "#6e5e03",
+                    "tertiary-fixed": "#fae281",
+                    "inverse-primary": "#bfc1ff",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#11134f",
+                    "on-tertiary-container": "#4b3f00",
+                    "surface-container-highest": "#e8eaed",
+                    "primary-fixed": "#e1e0ff",
+                    "on-secondary-fixed": "#001e2d",
+                    "inverse-on-surface": "#ffffff",
+                    "on-primary-container": "#d5d5ff",
+                    "secondary-fixed-dim": "#abcbe1",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#2c4a5c",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#3e417c",
+                    "inverse-surface": "#253333",
+                    "error-container": "#fee2e2",
+                    "on-surface-variant": "#464650",
+                    "surface-tint": "#565996",
+                    "on-background": "#111e1e",
+                    "error": "#dc2626",
+                    "surface": "#ffffff",
+                    "on-secondary-container": "#486679",
+                    "primary-container": "#565996",
+                    "on-tertiary-fixed-variant": "#534600",
+                    "secondary-container": "#c4e4fa",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#c7e7fd",
+                    "on-primary-fixed-variant": "#3e417c",
+                    "surface-container": "#f8f9fa",
+                    "on-surface": "#111e1e",
+                    "surface-variant": "#f1f3f4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.75rem",
+                    "lg": "1.5rem",
+                    "xl": "2.25rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .infinite-scroll-container::-webkit-scrollbar { width: 6px; }
+        .infinite-scroll-container::-webkit-scrollbar-track { background: transparent; }
+        .infinite-scroll-container::-webkit-scrollbar-thumb { background: #dcebeb; border-radius: 10px; }
+        .infinite-scroll-container {
+            max-height: calc(100vh - 240px);
+            overflow-y: auto;
+            scrollbar-gutter: stable;
+        }
+        /* Custom grid definition for maximized space - adjusted for 4 columns */
+        .alert-grid {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr 1fr 100px;
+            gap: 1.5rem;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="bg-[#fafafa] text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 border-b border-surface-container-high flex flex-row justify-between items-center px-8 h-16 w-full font-['Inter'] tracking-tight shadow-sm bg-[#565996]">
+<div class="flex items-center gap-8 h-full">
+<nav class="hidden md:flex gap-6 flex-row h-full">
+<a class="hover:text-white transition-all flex items-center text-white/90" href="#">דף הבית</a>
+<a class="text-white border-b-2 border-white flex items-center transition-all relative top-[1px] font-semibold" href="#">כמוסות</a>
+<a class="hover:text-white transition-all flex items-center text-white/90" href="#">התראות</a>
+<a class="hover:text-white transition-all flex items-center text-white/90" href="#">סטטוס מאגרים</a>
+</nav>
+</div>
+<div class="flex items-center">
+<span class="text-xl font-bold tracking-wider text-white">MADAGASCAR</span>
+</div>
+</header>
+<main class="pt-24 pb-12 px-8 max-w-[1600px] mx-auto">
+<!-- Main Search/Action -->
+<div class="flex items-center justify-start mb-10 gap-4 flex-row">
+<div class="relative bg-white rounded-xl border border-outline-variant/30 overflow-hidden min-w-[350px] shadow-sm">
+<span class="material-symbols-outlined absolute top-1/2 -translate-y-1/2 text-on-surface-variant opacity-60 left-4">search</span>
+<input class="w-full bg-transparent border-none py-3 focus:ring-2 focus:ring-primary/20 text-sm pl-12 pr-4" placeholder="שם כמוסה" type="text"/>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-3 rounded-full font-bold flex items-center gap-2 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+<span>יצירת כמוסה חדשה</span>
+</button>
+</div>
+<!-- Column Headers -->
+<div class="alert-grid mb-4 px-8">
+<span class="text-[12px] font-extrabold uppercase tracking-widest text-black">שם כמוסה ותיאור</span>
+<span class="text-[12px] font-extrabold uppercase tracking-widest text-black">שם משתמש</span>
+<span class="text-[12px] font-extrabold uppercase tracking-widest text-black">תאריך יצירה</span>
+<span class="text-[12px] font-extrabold uppercase tracking-widest text-left text-black">פעולות</span>
+</div>
+<!-- Notifications List -->
+<div class="infinite-scroll-container px-2">
+<div class="flex flex-col gap-5">
+<!-- Bubble 1 -->
+<div class="bg-white border border-surface-container-highest p-6 rounded-[1.5rem] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_35px_-5px_rgba(0,0,0,0.12)] hover:border-primary/30 transition-all group">
+<div class="alert-grid">
+<div class="flex flex-col gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/60 text-lg transition-transform group-hover:-translate-x-1 shrink-0">chevron_left</span>
+<span class="font-semibold text-base text-primary truncate">חריגת נפח במאגר פיננסי</span>
+</div>
+<div class="pr-6">
+<span class="text-sm font-medium text-slate-500 truncate block">זיהוי חריגה מעבר ל-90% מהנפח המוקצה למאגר הראשי.</span>
+</div>
+</div>
+<div class="overflow-hidden">
+<span class="text-base font-semibold text-slate-700 truncate">יוסי כהן</span>
+</div>
+<div>
+<span class="text-base font-semibold text-slate-500">12/10/2023</span>
+</div>
+<div class="flex items-center gap-2 justify-end">
+<button class="p-2 text-on-secondary-fixed-variant hover:bg-secondary-container rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bubble 2 -->
+<div class="bg-white border border-surface-container-highest p-6 rounded-[1.5rem] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_35px_-5px_rgba(0,0,0,0.12)] hover:border-primary/30 transition-all group">
+<div class="alert-grid">
+<div class="flex flex-col gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/60 text-lg transition-transform group-hover:-translate-x-1 shrink-0">chevron_left</span>
+<span class="font-semibold text-base text-primary truncate">כשל בסנכרון API חיצוני</span>
+</div>
+<div class="pr-6">
+<span class="text-sm font-medium text-slate-500 truncate block">שגיאת התחברות לשרת ה-API של ספק השירותים הלוגיסטיים.</span>
+</div>
+</div>
+<div class="overflow-hidden">
+<span class="text-base font-semibold text-slate-700 truncate">דנה לוי</span>
+</div>
+<div>
+<span class="text-base font-semibold text-slate-500">14/10/2023</span>
+</div>
+<div class="flex items-center gap-2 justify-end">
+<button class="p-2 text-on-secondary-fixed-variant hover:bg-secondary-container rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bubble 3 -->
+<div class="bg-white border border-surface-container-highest p-6 rounded-[1.5rem] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_35px_-5px_rgba(0,0,0,0.12)] hover:border-primary/30 transition-all group">
+<div class="alert-grid">
+<div class="flex flex-col gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/60 text-lg transition-transform group-hover:-translate-x-1 shrink-0">chevron_left</span>
+<span class="font-semibold text-base text-primary truncate">כניסה לא מזוהה למערכת</span>
+</div>
+<div class="pr-6">
+<span class="text-sm font-medium text-slate-500 truncate block">ניסיון התחברות ממקור לא ידוע שזוהה על ידי מערכת האבטחה.</span>
+</div>
+</div>
+<div class="overflow-hidden">
+<span class="text-base font-semibold text-slate-700 truncate">מערכת אוטומטית</span>
+</div>
+<div>
+<span class="text-base font-semibold text-slate-500">15/10/2023</span>
+</div>
+<div class="flex items-center gap-2 justify-end">
+<button class="p-2 text-on-secondary-fixed-variant hover:bg-secondary-container rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bubble 4 -->
+<div class="bg-white border border-surface-container-highest p-6 rounded-[1.5rem] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_35px_-5px_rgba(0,0,0,0.12)] hover:border-primary/30 transition-all group">
+<div class="alert-grid">
+<div class="flex flex-col gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/60 text-lg transition-transform group-hover:-translate-x-1 shrink-0">chevron_left</span>
+<span class="font-semibold text-base text-primary truncate">עדכון גרסת דאטהבייס</span>
+</div>
+<div class="pr-6">
+<span class="text-sm font-medium text-slate-500 truncate block">הודעה על שדרוג מתוכנן של בסיס הנתונים לגרסה 12.4.</span>
+</div>
+</div>
+<div class="overflow-hidden">
+<span class="text-base font-semibold text-slate-700 truncate">רונית אברהם</span>
+</div>
+<div>
+<span class="text-base font-semibold text-slate-500">18/10/2023</span>
+</div>
+<div class="flex items-center gap-2 justify-end">
+<button class="p-2 text-on-secondary-fixed-variant hover:bg-secondary-container rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bubble 5 -->
+<div class="bg-white border border-surface-container-highest p-6 rounded-[1.5rem] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_35px_-5px_rgba(0,0,0,0.12)] hover:border-primary/30 transition-all group">
+<div class="alert-grid">
+<div class="flex flex-col gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/60 text-lg transition-transform group-hover:-translate-x-1 shrink-0">chevron_left</span>
+<span class="font-semibold text-base text-primary truncate">שינוי הרשאות משתמש קצה</span>
+</div>
+<div class="pr-6">
+<span class="text-sm font-medium text-slate-500 truncate block">עדכון הרשאות הגישה עבור מנהלי מחלקת שירות לקוחות.</span>
+</div>
+</div>
+<div class="overflow-hidden">
+<span class="text-base font-semibold text-slate-700 truncate">אבי מלכה</span>
+</div>
+<div>
+<span class="text-base font-semibold text-slate-500">20/10/2023</span>
+</div>
+<div class="flex items-center gap-2 justify-end">
+<button class="p-2 text-on-secondary-fixed-variant hover:bg-secondary-container rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bubble 6 -->
+<div class="bg-white border border-surface-container-highest p-6 rounded-[1.5rem] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_35px_-5px_rgba(0,0,0,0.12)] hover:border-primary/30 transition-all group">
+<div class="alert-grid">
+<div class="flex flex-col gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/60 text-lg transition-transform group-hover:-translate-x-1 shrink-0">chevron_left</span>
+<span class="font-semibold text-base text-primary truncate">זיהוי עומס חריג בשרת ראשי</span>
+</div>
+<div class="pr-6">
+<span class="text-sm font-medium text-slate-500 truncate block">ניטור עומס מעבד מעל 95% למשך יותר מ-10 דקות רצופות.</span>
+</div>
+</div>
+<div class="overflow-hidden">
+<span class="text-base font-semibold text-slate-700 truncate">מערכת ניטור</span>
+</div>
+<div>
+<span class="text-base font-semibold text-slate-500">21/10/2023</span>
+</div>
+<div class="flex items-center gap-2 justify-end">
+<button class="p-2 text-on-secondary-fixed-variant hover:bg-secondary-container rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Decoration -->
+<div class="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-secondary to-primary opacity-10"></div>
+</body></html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#c0ab50",
+                    "surface-container-low": "#f8f9fa",
+                    "background": "#ffffff",
+                    "outline-variant": "#c7c5d1",
+                    "tertiary-fixed-dim": "#dcc668",
+                    "surface-bright": "#ffffff",
+                    "surface-container-high": "#f1f3f4",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#bfc1ff",
+                    "on-tertiary-fixed": "#221b00",
+                    "secondary": "#446275",
+                    "outline": "#777681",
+                    "surface-dim": "#f1f3f4",
+                    "tertiary": "#6e5e03",
+                    "tertiary-fixed": "#fae281",
+                    "inverse-primary": "#bfc1ff",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#11134f",
+                    "on-tertiary-container": "#4b3f00",
+                    "surface-container-highest": "#e8eaed",
+                    "primary-fixed": "#e1e0ff",
+                    "on-secondary-fixed": "#001e2d",
+                    "inverse-on-surface": "#ffffff",
+                    "on-primary-container": "#d5d5ff",
+                    "secondary-fixed-dim": "#abcbe1",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#2c4a5c",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#3e417c",
+                    "inverse-surface": "#253333",
+                    "error-container": "#fee2e2",
+                    "on-surface-variant": "#464650",
+                    "surface-tint": "#565996",
+                    "on-background": "#111e1e",
+                    "error": "#dc2626",
+                    "surface": "#ffffff",
+                    "on-secondary-container": "#486679",
+                    "primary-container": "#565996",
+                    "on-tertiary-fixed-variant": "#534600",
+                    "secondary-container": "#c4e4fa",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#c7e7fd",
+                    "on-primary-fixed-variant": "#3e417c",
+                    "surface-container": "#f8f9fa",
+                    "on-surface": "#111e1e",
+                    "surface-variant": "#f1f3f4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.75rem",
+                    "lg": "1.5rem",
+                    "xl": "2.25rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .infinite-scroll-container::-webkit-scrollbar { width: 4px; }
+        .infinite-scroll-container::-webkit-scrollbar-track { background: transparent; margin: 4px; }
+        .infinite-scroll-container::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        .infinite-scroll-container {
+            max-height: calc(100vh - 240px);
+            overflow-y: auto;
+            scrollbar-gutter: stable;
+            padding-right: 12px;
+        }
+        .alert-grid {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr 1fr 100px;
+            gap: 1.5rem;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="bg-[#fafafa] text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 border-b border-surface-container-high flex flex-row justify-between items-center px-8 h-16 w-full font-['Inter'] tracking-tight shadow-sm bg-[#565996]">
+<div class="flex items-center gap-8 h-full">
+<nav class="hidden md:flex gap-6 flex-row h-full">
+<a class="hover:text-white transition-all flex items-center text-white/90" href="#">דף הבית</a>
+<a class="text-white border-b-2 border-white flex items-center transition-all relative top-[1px] font-semibold" href="#">כמוסות</a>
+<a class="hover:text-white transition-all flex items-center text-white/90" href="#">התראות</a>
+<a class="hover:text-white transition-all flex items-center text-white/90" href="#">סטטוס מאגרים</a>
+</nav>
+</div>
+<div class="flex items-center">
+<span class="text-xl font-bold tracking-wider text-white">MADAGASCAR</span>
+</div>
+</header>
+<main class="pt-24 pb-12 px-8 max-w-[1600px] mx-auto">
+<!-- Main Search/Action -->
+<div class="flex items-center justify-start mb-6 gap-4 flex-row">
+<div class="flex items-center gap-4">
+<!-- Capsule Name Search -->
+<div class="relative bg-white rounded-xl border border-outline-variant/30 overflow-hidden min-w-[300px] shadow-sm">
+<span class="material-symbols-outlined absolute top-1/2 -translate-y-1/2 text-on-surface-variant opacity-60 left-4">search</span>
+<input class="w-full bg-transparent border-none py-3 focus:ring-2 focus:ring-primary/20 text-sm pl-12 pr-4" placeholder="שם כמוסה" type="text"/>
+</div>
+<!-- User Name Search -->
+<div class="relative bg-white rounded-xl border border-outline-variant/30 overflow-hidden min-w-[300px] shadow-sm">
+<span class="material-symbols-outlined absolute top-1/2 -translate-y-1/2 text-on-surface-variant opacity-60 left-4">search</span>
+<input class="w-full bg-transparent border-none py-3 focus:ring-2 focus:ring-primary/20 text-sm pl-12 pr-4" placeholder="שם משתמש" type="text"/>
+</div>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-3 rounded-full font-bold flex items-center gap-2 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+<span>יצירת כמוסה חדשה</span>
+</button>
+</div>
+<!-- Notifications List -->
+<div class="infinite-scroll-container px-2 pb-8">
+<div class="flex flex-col gap-5">
+<!-- Expanded Bubble 1 - Replacement: New Capsule Creation Form -->
+<div class="bg-white border-2 border-primary/20 p-5 md:p-6 rounded-[1.5rem] shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)] transition-all flex flex-col">
+<div class="flex items-center gap-4 mb-3">
+<span class="material-symbols-outlined text-primary text-2xl">expand_more</span>
+<h2 class="text-2xl font-bold text-primary">יצירת כמוסה חדשה</h2>
+</div>
+<div class="border-b border-surface-container-highest mb-4 w-full"></div>
+<form class="space-y-4 flex-grow flex flex-col">
+<div class="flex flex-col gap-5">
+<!-- Row 1: Name and Description fields in horizontal row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-2 mr-1" for="capsule_name">שם כמוסה</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm" id="capsule_name" placeholder="הזן שם עבור הכמוסה..." type="text"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-2 mr-1" for="capsule_description">תיאור</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm" id="capsule_description" placeholder="תאר את מטרת הכמוסה..." type="text"/>
+</div>
+</div>
+<!-- Row 2: Terms (Full Width) -->
+<div class="w-full">
+<label class="block text-sm font-bold text-slate-700 mb-2 mr-1" for="capsule_terms">מונחים</label>
+<div class="relative bg-surface-container-low border border-outline-variant/30 rounded-xl py-2.5 px-4 focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all min-h-[56px] flex flex-wrap items-center gap-2">
+<div class="flex flex-wrap gap-2">
+<span class="bg-green-100 text-green-800 text-xs font-bold px-4 py-1.5 rounded-full flex items-center gap-1.5">פיננסי <span class="material-symbols-outlined text-xs cursor-pointer">close</span></span>
+<span class="bg-red-100 text-red-800 text-xs font-bold px-4 py-1.5 rounded-full flex items-center gap-1.5">חריגה <span class="material-symbols-outlined text-xs cursor-pointer">close</span></span>
+<span class="bg-slate-100 text-slate-600 text-xs font-bold px-4 py-1.5 rounded-full flex items-center gap-1.5">כללי <span class="material-symbols-outlined text-xs cursor-pointer">close</span></span>
+<span class="bg-green-100 text-green-800 text-xs font-bold px-4 py-1.5 rounded-full flex items-center gap-1.5">ביצועים <span class="material-symbols-outlined text-xs cursor-pointer">close</span></span>
+<span class="bg-red-100 text-red-800 text-xs font-bold px-4 py-1.5 rounded-full flex items-center gap-1.5">תקלה <span class="material-symbols-outlined text-xs cursor-pointer">close</span></span>
+<span class="bg-slate-100 text-slate-600 text-xs font-bold px-4 py-1.5 rounded-full flex items-center gap-1.5">ארכיון <span class="material-symbols-outlined text-xs cursor-pointer">close</span></span>
+</div>
+<input class="bg-transparent border-none p-0 focus:ring-0 text-sm flex-grow min-w-[120px]" id="capsule_terms" placeholder="הוסף מונח..." type="text"/>
+</div>
+</div>
+<!-- Row 3: Editors (Full Width) -->
+<div class="w-full">
+<label class="block text-sm font-bold text-slate-700 mb-2 mr-1" for="capsule_editors">מורשי עריכה</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm text-on-surface placeholder-slate-400/70" id="capsule_editors" placeholder="הזן שמות מורשי עריכה..." type="text"/>
+</div>
+</div>
+</div>
+<div class="pt-4 mt-3 border-t border-surface-container-high flex justify-end gap-3">
+<button class="px-10 py-2 rounded-full font-bold text-slate-600 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all" type="button">ביטול</button>
+<button class="bg-primary text-on-primary px-10 py-2 rounded-full font-bold shadow-lg hover:shadow-xl hover:bg-primary-container transition-all flex items-center gap-2" type="submit"><span>שמור</span>
+<span class="material-symbols-outlined">save</span></button>
+</div>
+</form>
+</div>
+<!-- Removed Column Headers as requested -->
+<!-- Bubble 2 -->
+<div class="bg-white border border-surface-container-highest p-6 rounded-[1.5rem] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_35px_-5px_rgba(0,0,0,0.12)] hover:border-primary/30 transition-all group">
+<div class="alert-grid">
+<div class="flex flex-col gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/60 text-lg transition-transform group-hover:-translate-x-1 shrink-0">chevron_left</span>
+<span class="font-semibold text-base text-primary truncate">כשל בסנכרון API חיצוני</span>
+</div>
+<div class="pr-6">
+<span class="text-sm font-medium text-slate-500 truncate block">שגיאת התחברות לשרת ה-API של ספק השירותים הלוגיסטיים.</span>
+</div>
+</div>
+<div class="overflow-hidden">
+<span class="text-base font-semibold text-slate-700 truncate">דנה לוי</span>
+</div>
+<div>
+<span class="text-base font-semibold text-slate-500">14/10/2023</span>
+</div>
+<div class="flex items-center gap-2 justify-end">
+<button class="p-2 text-on-secondary-fixed-variant hover:bg-secondary-container rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bubble 3 -->
+<div class="bg-white border border-surface-container-highest p-6 rounded-[1.5rem] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_35px_-5px_rgba(0,0,0,0.12)] hover:border-primary/30 transition-all group">
+<div class="alert-grid">
+<div class="flex flex-col gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/60 text-lg transition-transform group-hover:-translate-x-1 shrink-0">chevron_left</span>
+<span class="font-semibold text-base text-primary truncate">כניסה לא מזוהה למערכת</span>
+</div>
+<div class="pr-6">
+<span class="text-sm font-medium text-slate-500 truncate block">ניסיון התחברות ממקור לא ידוע שזוהה על ידי מערכת האבטחה.</span>
+</div>
+</div>
+<div class="overflow-hidden">
+<span class="text-base font-semibold text-slate-700 truncate">מערכת אוטומטית</span>
+</div>
+<div>
+<span class="text-base font-semibold text-slate-500">15/10/2023</span>
+</div>
+<div class="flex items-center gap-2 justify-end">
+<button class="p-2 text-on-secondary-fixed-variant hover:bg-secondary-container rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bubble 4 -->
+<div class="bg-white border border-surface-container-highest p-6 rounded-[1.5rem] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_35px_-5px_rgba(0,0,0,0.12)] hover:border-primary/30 transition-all group">
+<div class="alert-grid">
+<div class="flex flex-col gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/60 text-lg transition-transform group-hover:-translate-x-1 shrink-0">chevron_left</span>
+<span class="font-semibold text-base text-primary truncate">עדכון גרסת דאטהבייס</span>
+</div>
+<div class="pr-6">
+<span class="text-sm font-medium text-slate-500 truncate block">הודעה על שדרוג מתוכנן של בסיס הנתונים לגרסה 12.4.</span>
+</div>
+</div>
+<div class="overflow-hidden">
+<span class="text-base font-semibold text-slate-700 truncate">רונית אברהם</span>
+</div>
+<div>
+<span class="text-base font-semibold text-slate-500">18/10/2023</span>
+</div>
+<div class="flex items-center gap-2 justify-end">
+<button class="p-2 text-on-secondary-fixed-variant hover:bg-secondary-container rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bubble 5 -->
+<div class="bg-white border border-surface-container-highest p-6 rounded-[1.5rem] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_35px_-5px_rgba(0,0,0,0.12)] hover:border-primary/30 transition-all group">
+<div class="alert-grid">
+<div class="flex flex-col gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/60 text-lg transition-transform group-hover:-translate-x-1 shrink-0">chevron_left</span>
+<span class="font-semibold text-base text-primary truncate">שינוי הרשאות משתמש קצה</span>
+</div>
+<div class="pr-6">
+<span class="text-sm font-medium text-slate-500 truncate block">עדכון הרשאות הגישה עבור מנהלי מחלקת שירות לקוחות.</span>
+</div>
+</div>
+<div class="overflow-hidden">
+<span class="text-base font-semibold text-slate-700 truncate">אבי מלכה</span>
+</div>
+<div>
+<span class="text-base font-semibold text-slate-500">20/10/2023</span>
+</div>
+<div class="flex items-center gap-2 justify-end">
+<button class="p-2 text-on-secondary-fixed-variant hover:bg-secondary-container rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bubble 6 -->
+<div class="bg-white border border-surface-container-highest p-6 rounded-[1.5rem] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_35px_-5px_rgba(0,0,0,0.12)] hover:border-primary/30 transition-all group">
+<div class="alert-grid">
+<div class="flex flex-col gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/60 text-lg transition-transform group-hover:-translate-x-1 shrink-0">chevron_left</span>
+<span class="font-semibold text-base text-primary truncate">זיהוי עומס חריג בשרת ראשי</span>
+</div>
+<div class="pr-6">
+<span class="text-sm font-medium text-slate-500 truncate block">ניטור עומס מעבד מעל 95% למשך יותר מ-10 דקות רצופות.</span>
+</div>
+</div>
+<div class="overflow-hidden">
+<span class="text-base font-semibold text-slate-700 truncate">מערכת ניטור</span>
+</div>
+<div>
+<span class="text-base font-semibold text-slate-500">21/10/2023</span>
+</div>
+<div class="flex items-center gap-2 justify-end">
+<button class="p-2 text-on-secondary-fixed-variant hover:bg-secondary-container rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Decoration -->
+<div class="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-secondary to-primary opacity-10"></div>
+</body></html>

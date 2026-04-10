@@ -1,0 +1,106 @@
+.modalHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  margin-bottom: var(--mantine-spacing-md);
+  padding-bottom: var(--mantine-spacing-md);
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+}
+
+.modalTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mantine-primary-color-filled, #3e417c);
+}
+
+.label {
+  font-weight: 700;
+  font-size: var(--mantine-font-size-sm);
+  color: var(--mantine-color-gray-8);
+  margin-bottom: var(--mantine-spacing-xs);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--mantine-spacing-sm);
+  margin-top: var(--mantine-spacing-xl);
+  padding-top: var(--mantine-spacing-md);
+  border-top: 1px solid var(--mantine-color-gray-3);
+}
+
+.cancelBtn {
+  border-radius: var(--mantine-radius-xl);
+  font-weight: 700;
+  color: var(--mantine-color-gray-7);
+}
+
+.cancelBtn:hover {
+  background-color: var(--mantine-color-gray-1);
+}
+
+.saveBtn {
+  border-radius: var(--mantine-radius-xl);
+  font-weight: 700;
+  box-shadow: var(--mantine-shadow-md);
+}
+
+.saveBtn:hover {
+  box-shadow: var(--mantine-shadow-lg);
+}
+
+.editorsInput :global(.mantine-Pill-root:first-of-type button) {
+  display: none !important;
+}
+
+.editorsInput :global(.mantine-Pill-root:first-of-type) {
+  padding-left: 12px !important;
+}
+
+.badgeGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mantine-spacing-xs);
+  min-height: 48px;
+  background-color: var(--mantine-color-gray-0);
+  border: 1px solid var(--mantine-color-gray-3);
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+  border-radius: var(--mantine-radius-md);
+  align-items: center;
+}
+
+.badgeMust {
+  background-color: #dcfce7;
+  color: #166534;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.badgeMustNot {
+  background-color: #fee2e2;
+  color: #991b1b;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.badgeShould {
+  background-color: #f1f5f9;
+  color: #475569;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
