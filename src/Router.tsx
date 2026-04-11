@@ -3,6 +3,7 @@ import { HomePage } from './pages/Home.page';
 import { SearchResultsPage } from './pages/SearchResults.page';
 import { RepositoryStatusPage } from './pages/RepositoryStatus.page';
 import { CapsulesPage } from './pages/Capsules.page';
+import { AlertsPage } from './pages/Alerts.page';
 
 const router = createBrowserRouter([
   {
@@ -16,6 +17,10 @@ const router = createBrowserRouter([
   {
     path: '/capsules',
     element: <CapsulesPage />,
+  },
+  {
+    path: '/alerts',
+    element: <AlertsPage />,
   },
   {
     path: '/status',

@@ -22,7 +22,8 @@ export function CapsuleFormModal({ opened, onClose, initialData }: CapsuleFormMo
       setDescription(initialData?.description || '');
       const defaultCreator = initialData ? initialData.author : 'המשתמש הנוכחי';
       setEditors([defaultCreator]);
-      setTags(initialData?.tags || []);
+      const defaultTags = initialData?.tags || initialData?.values?.map(val => val.text) || [];
+      setTags(defaultTags);
     }
   }, [opened, initialData]);
 

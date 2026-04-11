@@ -33,7 +33,7 @@ export const CapsulesPage = () => {
             <TextInput
               placeholder="שם כמוסה"
               size="md"
-              leftSection={<IconSearch size={18} stroke={1.5} style={{ opacity: 0.6 }} />}
+              rightSection={<IconSearch size={18} stroke={1.5} style={{ opacity: 0.6 }} />}
               value={searchQuery}
               onChange={handleSearchChange}
               style={{ width: 350 }}

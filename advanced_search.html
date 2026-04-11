@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#001e2d",
+                        "on-primary-fixed": "#11134f",
+                        "on-tertiary-container": "#4b3f00",
+                        "secondary-container": "#c4e4fa",
+                        "on-tertiary-fixed-variant": "#534600",
+                        "on-tertiary-fixed": "#221b00",
+                        "on-surface": "#111e1e",
+                        "inverse-primary": "#bfc1ff",
+                        "on-primary-fixed-variant": "#3e417c",
+                        "primary-container": "#565996",
+                        "outline": "#777681",
+                        "surface-variant": "#d6e5e5",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#c0ab50",
+                        "secondary-fixed": "#c7e7fd",
+                        "primary-fixed-dim": "#bfc1ff",
+                        "tertiary-fixed": "#fae281",
+                        "surface": "#edfcfc",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#2c4a5c",
+                        "on-secondary-container": "#486679",
+                        "background": "#edfcfc",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#3e417c",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#edfcfc",
+                        "inverse-surface": "#253333",
+                        "surface-dim": "#cedddd",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#e8f7f7",
+                        "secondary-fixed-dim": "#abcbe1",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#565996",
+                        "surface-container": "#e2f1f1",
+                        "inverse-on-surface": "#e5f4f4",
+                        "tertiary-fixed-dim": "#dcc668",
+                        "on-primary-container": "#d5d5ff",
+                        "tertiary": "#6e5e03",
+                        "primary-fixed": "#e1e0ff",
+                        "on-surface-variant": "#464650",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#dcebeb",
+                        "on-background": "#111e1e",
+                        "surface-container-highest": "#d6e5e5",
+                        "secondary": "#446275",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c7c5d1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "8px",
+                        "lg": "12px",
+                        "xl": "16px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["monospace"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        select {
+            appearance: none;
+            background-image: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- Background Layer (Blurred behind modal) -->
+<div class="fixed inset-0 z-0">
+<div class="p-8 md:flex h-full">
+<aside class="hidden md:flex flex-col h-full border-r border-[#565996]/10 bg-[#edfcfc] dark:bg-slate-950 w-64">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="science">science</span>
+<div>
+<h1 class="text-xl font-bold text-[#565996]">Clinical Oasis</h1>
+<p class="text-[10px] uppercase tracking-widest text-[#565996]/70">Precision Discovery</p>
+</div>
+</div>
+<button class="w-full bg-[#3e417c] text-white rounded-full py-3 font-bold shadow-lg mb-8 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    New Search
+                </button>
+<nav class="space-y-1">
+<div class="flex items-center gap-3 bg-[#565996] text-white rounded-full mx-2 my-1 px-4 py-3">
+<span class="material-symbols-outlined" data-icon="search_sparkle">search_sparkle</span>
+<span class="font-medium text-sm">Discover</span>
+</div>
+<div class="flex items-center gap-3 text-[#565996]/70 hover:bg-[#565996]/10 rounded-full mx-2 my-1 px-4 py-3 transition-all">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+<span class="font-medium text-sm">Saved Queries</span>
+</div>
+</nav>
+</div>
+</aside>
+<main class="flex-1 p-8">
+<div class="max-w-4xl mx-auto opacity-20 pointer-events-none">
+<div class="h-12 w-48 bg-primary/20 rounded-full mb-8"></div>
+<div class="grid grid-cols-2 gap-6">
+<div class="h-64 bg-surface-container-highest rounded-lg"></div>
+<div class="h-64 bg-surface-container-highest rounded-lg"></div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
+<!-- Advanced Search Modal -->
+<div class="w-full max-w-[1280px] rounded-xl flex flex-col overflow-hidden relative">
+<!-- Header -->
+<header class="p-4 flex flex-row-reverse justify-between items-center border-b border-gray-100 rounded-t-xl" style="background-color: #565996;">
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg transition-colors hover:bg-white/10" title="Full Screen"><span class="material-symbols-outlined text-xl text-white">fullscreen</span></button>
+<button class="p-2 rounded-lg transition-colors hover:bg-white/10"><span class="material-symbols-outlined text-xl text-white">close</span></button>
+</div>
+<h2 class="font-bold tracking-tight text-2xl ml-4 text-white">חיפוש מתקדם</h2>
+</header>
+<!-- Modal Content -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
+<!-- Database Selection -->
+<section class="flex items-center justify-start gap-4">
+<label class="text-sm font-bold text-primary whitespace-nowrap">בחר מאגר:</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-6 py-1.5 rounded-lg bg-primary text-white font-bold transition-all shadow-sm">LAHA</button>
+<button class="px-6 py-1.5 rounded-lg bg-white text-primary font-bold transition-all border border-gray-200 hover:bg-surface-container-low">QOIQ</button>
+<button class="px-6 py-1.5 rounded-lg bg-white text-primary font-bold transition-all border border-gray-200 hover:bg-surface-container-low">MAMO</button>
+<button class="px-6 py-1.5 rounded-lg bg-white text-primary font-bold transition-all border border-gray-200 hover:bg-surface-container-low">VANS</button>
+<button class="px-6 py-1.5 rounded-lg bg-white text-primary font-bold transition-all border border-gray-200 hover:bg-surface-container-low">XORI</button>
+</div>
+</section>
+<div class="flex gap-4 relative">
+<!-- Column 1: Floating Toolbar -->
+<div class="flex flex-col bg-white border border-gray-100 shadow-md rounded-full h-fit sticky top-0 py-1 px-1.5 shrink-0">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-primary transition-colors" title="Add Row">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+</button>
+<div class="h-px w-4 bg-gray-200 mx-auto my-0.5"></div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-primary transition-colors" title="Group (Parenthesis)">
+<span class="material-symbols-outlined text-lg" data-icon="data_object">data_object</span>
+</button>
+<div class="h-px w-4 bg-gray-200 mx-auto my-0.5"></div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-primary transition-colors" title="Ungroup">
+<span class="text-lg font-bold text-primary select-none">[ ] </span>
+</button>
+<div class="h-px w-4 bg-gray-200 mx-auto my-0.5"></div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-primary transition-colors" title="Move Up"><span class="material-symbols-outlined text-lg">arrow_upward</span></button>
+<div class="h-px w-4 bg-gray-200 mx-auto my-0.5"></div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-primary transition-colors" title="Move Down"><span class="material-symbols-outlined text-lg">arrow_downward</span></button>
+<div class="h-px w-4 bg-gray-200 mx-auto my-0.5"></div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-[#565996] transition-colors" title="Clear All">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- Column 2 & 3: Logic Rows and Settings Section -->
+<div class="flex-1 space-y-6">
+<!-- Main 'AND' Group -->
+<div class="flex border border-black/50 rounded-lg overflow-hidden bg-white">
+<!-- Logic Bar: AND -->
+<div class="w-12 bg-[#D1E9F6] flex items-center justify-center shrink-0 border-l border-black/50">
+<span class="font-bold text-secondary text-sm">גם</span>
+</div>
+<div class="flex-1 p-4 space-y-4">
+<!-- Row 1: Multi-select Tags -->
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 border-black/50 text-primary focus:ring-primary/20 shrink-0 rounded-sm" type="checkbox"/>
+<div class="w-[200px] relative">
+<select class="w-full bg-white border border-black/50 rounded-lg py-2 pr-3 text-sm text-right pl-10" style="appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233e417c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: left 0.75rem center; background-size: 1rem;">
+<option>בחר שדה</option>
+</select>
+</div>
+<div class="w-[120px] relative">
+<select class="w-full bg-white border border-black/50 rounded-lg py-2 pr-3 text-sm text-right pl-10" style="appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233e417c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: left 0.75rem center; background-size: 1rem;">
+<option>שווה</option>
+</select>
+</div>
+<div class="flex-1 flex items-center gap-2 px-3 border border-black/50 bg-white rounded-lg h-10 overflow-x-auto custom-scrollbar">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-primary/10 text-xs font-medium rounded-full border border-primary/20 shrink-0 h-7 text-gray-700">
+<span class="material-symbols-outlined text-sm" data-icon="science">science</span>
+<span>בדיקות רפואיות</span>
+<span class="material-symbols-outlined text-[12px] cursor-pointer" data-icon="close">close</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded-full border border-gray-200 shrink-0 h-7">
+<span>רופא</span>
+<span class="material-symbols-outlined text-[12px] cursor-pointer" data-icon="close">close</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded-full border border-gray-200 shrink-0 h-7">
+<span>אחות</span>
+<span class="material-symbols-outlined text-[12px] cursor-pointer" data-icon="close">close</span>
+</div>
+</div>
+<div class="w-8 flex items-center justify-center shrink-0">
+<button class="text-gray-400 hover:text-error transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- Standard Row -->
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 border-black/50 text-primary focus:ring-primary/20 shrink-0 rounded-sm" placeholder="on" type="checkbox" value=""/>
+<div class="w-[200px] relative">
+<select class="w-full bg-white border border-black/50 rounded-lg py-2 pr-3 text-sm text-right pl-10" style="appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233e417c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: left 0.75rem center; background-size: 1rem;">
+<option>נתוני מסגרת</option>
+</select>
+</div>
+<div class="w-[120px] relative">
+<select class="w-full bg-white border border-black/50 rounded-lg py-2 pr-3 text-sm text-right pl-10" style="appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233e417c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: left 0.75rem center; background-size: 1rem;">
+<option>שווה</option>
+</select>
+</div>
+<input class="flex-1 bg-white border border-black/50 rounded-lg py-2 px-3 text-sm text-right h-10" placeholder="הכנס ערך" type="text"/>
+<div class="w-8 flex items-center justify-center shrink-0">
+<button class="text-gray-400 hover:text-error transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- Nested 'OR' Group -->
+<div class="flex border border-black/50 rounded-lg overflow-hidden bg-white">
+<div class="w-10 bg-[#E0E0FF] flex items-center justify-center shrink-0 border-l border-black/50">
+<span class="font-bold text-primary text-sm">או</span>
+</div>
+<div class="flex-1 p-3 space-y-3">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 border-black/50 text-primary focus:ring-primary/20 shrink-0 rounded-sm" type="checkbox"/>
+<div class="w-[200px] relative">
+<select class="w-full bg-white border border-black/50 rounded-lg py-2 pr-3 text-sm text-right pl-10" style="appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233e417c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: left 0.75rem center; background-size: 1rem;">
+<option>נתוני מסגרת</option>
+</select>
+</div>
+<div class="w-[120px] relative">
+<select class="w-full bg-white border border-black/50 rounded-lg py-2 pr-3 text-sm text-right pl-10" style="appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233e417c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: left 0.75rem center; background-size: 1rem;">
+<option>שווה</option>
+</select>
+</div>
+<input class="flex-1 bg-white border border-black/50 rounded-lg py-2 px-3 text-sm text-right h-10" placeholder="הכנס ערך" type="text"/>
+<div class="w-8 flex items-center justify-center shrink-0">
+<button class="text-gray-400 hover:text-error transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 border-black/50 text-primary focus:ring-primary/20 shrink-0 rounded-sm" type="checkbox"/>
+<div class="w-[200px] relative">
+<select class="w-full bg-white border border-black/50 rounded-lg py-2 pr-3 text-sm text-right pl-10" style="appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233e417c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: left 0.75rem center; background-size: 1rem;">
+<option>נתוני מסגרת</option>
+</select>
+</div>
+<div class="w-[120px] relative">
+<select class="w-full bg-white border border-black/50 rounded-lg py-2 pr-3 text-sm text-right pl-10" style="appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233e417c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: left 0.75rem center; background-size: 1rem;">
+<option>שווה</option>
+</select>
+</div>
+<input class="flex-1 bg-white border border-black/50 rounded-lg py-2 px-3 text-sm text-right h-10" placeholder="הכנס ערך" type="text"/>
+<div class="w-8 flex items-center justify-center shrink-0">
+<button class="text-gray-400 hover:text-error transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Nested 'NOT' Group -->
+<div class="flex border border-black/50 rounded-lg overflow-hidden bg-white">
+<div class="w-10 bg-[#FFDADA] flex items-center justify-center shrink-0 border-l border-black/50">
+<span class="font-bold text-error text-sm">לא</span>
+</div>
+<div class="flex-1 p-3">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 border-black/50 text-primary focus:ring-primary/20 shrink-0 rounded-sm" type="checkbox"/>
+<div class="w-[200px] relative">
+<select class="w-full bg-white border border-black/50 rounded-lg py-2 pr-3 text-sm text-right pl-10" style="appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233e417c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: left 0.75rem center; background-size: 1rem;">
+<option>נתוני מסגרת</option>
+</select>
+</div>
+<div class="w-[120px] relative">
+<select class="w-full bg-white border border-black/50 rounded-lg py-2 pr-3 text-sm text-right pl-10" style="appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233e417c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: left 0.75rem center; background-size: 1rem;">
+<option>שווה</option>
+</select>
+</div>
+<input class="flex-1 bg-white border border-black/50 rounded-lg py-2 px-3 text-sm text-right h-10" placeholder="הכנס ערך" type="text"/>
+<div class="w-8 flex items-center justify-center shrink-0">
+<button class="text-gray-400 hover:text-error transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Search Metadata Section (Save/Settings Area) -->
+<section class="flex flex-wrap items-end gap-4 rounded-2xl border border-black p-5" style="background-color: #f8f9fa;">
+<div class="flex-1 min-w-[180px]">
+<label class="block text-xs font-bold text-primary mb-1.5 mr-1">שם חיפוש:</label>
+<input class="w-full bg-white border border-gray-200 rounded-lg py-2 px-3 text-sm focus:ring-1 focus:ring-primary/30 outline-none" placeholder="הזן שם לחיפוש" type="text"/>
+</div>
+<div class="flex-1 min-w-[220px]">
+<label class="block text-xs font-bold text-primary mb-1.5 mr-1">תיאור:</label>
+<input class="w-full bg-white border border-gray-200 rounded-lg py-2 px-3 text-sm focus:ring-1 focus:ring-primary/30 outline-none" placeholder="הזן תיאור קצר" type="text"/>
+</div>
+<div class="flex-1 min-w-[180px]">
+<label class="block text-xs font-bold text-primary mb-1.5 mr-1">מורשי עריכה:</label>
+<div class="relative">
+<input class="w-full bg-white border border-gray-200 rounded-lg py-2 px-3 text-sm text-right h-10 focus:ring-1 focus:ring-primary/30 outline-none" placeholder="לדוגמא - ניקול באבי" type="text" value=""/>
+</div>
+</div>
+<div class="flex-1 min-w-[150px]">
+<label class="block text-xs font-bold text-primary mb-1.5 mr-1">התראות:</label>
+<div class="relative">
+<select class="w-full bg-white border border-gray-200 rounded-lg py-2 pr-3 text-sm text-right pl-10 focus:ring-1 focus:ring-primary/30 outline-none h-10" style="appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233e417c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: left 0.75rem center; background-size: 1rem;">
+<option selected="">ללא התראה</option>
+<option>התראה במערכת</option>
+<option>התראה במערכת ולמייל</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-2 pb-2.5">
+<input class="w-4 h-4 border-gray-300 text-primary focus:ring-primary/20 rounded-sm" id="restricted" type="checkbox"/>
+<label class="text-sm font-bold cursor-pointer select-none text-on-surface-variant whitespace-nowrap" for="restricted">ממודר רופאים זהב</label>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="p-6 flex justify-end items-center bg-white rounded-b-xl border-t border-gray-50">
+<button class="w-36 h-10 rounded-lg bg-white text-primary font-bold transition-all border border-primary/20 hover:bg-primary/5 flex items-center justify-center gap-2 shadow-sm ml-4">
+<span class="text-sm">שמור חיפוש</span>
+<span class="material-symbols-outlined text-lg" data-icon="save">save</span>
+</button>
+<button class="w-36 h-10 bg-[#565996] text-white rounded-lg font-bold text-sm shadow-lg hover:bg-primary transition-all flex items-center gap-2 justify-center">
+                בואו נחפש
+                <span class="material-symbols-outlined text-lg" data-icon="arrow_back">arrow_back</span>
+</button>
+</footer>
+<!-- Floating Brand Decoration -->
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-secondary/5 rounded-full blur-3xl pointer-events-none"></div>
+</div>
+</div>
+</body></html>

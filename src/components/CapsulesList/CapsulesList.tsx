@@ -63,7 +63,7 @@ export function CapsulesList({ searchQuery, onEdit }: capsulesListProps) {
               </Group>
             </div>
             
-            <Collapse opened={expandedId === capsule.id}>
+            <Collapse expanded={expandedId === capsule.id}>
               <div className={classes.badgeGroup}>
                 {capsule.values && capsule.values.length > 0 ? (
                   capsule.values.map((val, idx) => (

@@ -9,6 +9,7 @@ import { SearchInput } from '../SearchInput/SearchInput';
 import { SearchSuggestions } from '../SearchSuggestions/SearchSuggestions';
 import { SearchMainButton } from '../SearchMainButton/SearchMainButton';
 import { ActionButton } from '../ActionButton/ActionButton';
+import { AdvancedSearchModal } from '../AdvancedSearchModal/AdvancedSearchModal';
 
 const DATABASE_OPTIONS = [
     { value: 'LAHA', label: 'LAHA' },
@@ -27,6 +28,7 @@ const SUGGESTIONS = [
 export const SearchSection = () => {
     const [searchQuery, setSearchQuery] = useState('מונחים רפואיים');
     const [showSuggestions, setShowSuggestions] = useState(false);
+    const [advancedSearchOpened, setAdvancedSearchOpened] = useState(false);
     const navigate = useNavigate();
 
     const filteredSuggestions = useMemo(() => {
@@ -57,7 +59,7 @@ export const SearchSection = () => {
                                     onChange={setSearchQuery}
                                     onFocus={() => setShowSuggestions(true)}
                                     onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
-                                    onAdvancedSearchClick={() => console.log('Advanced search clicked')}
+                                    onAdvancedSearchClick={() => setAdvancedSearchOpened(true)}
                                 />
 
                                 {/* Dropdown Suggestions */}
@@ -93,6 +95,11 @@ export const SearchSection = () => {
                     </Group>
                 </Flex>
             </Container>
+
+            <AdvancedSearchModal 
+                opened={advancedSearchOpened} 
+                onClose={() => setAdvancedSearchOpened(false)} 
+            />
         </section>
     );
 };

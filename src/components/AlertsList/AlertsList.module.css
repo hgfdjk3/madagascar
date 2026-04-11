@@ -1,0 +1,156 @@
+.listContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.headerGrid {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1fr 0.8fr 100px;
+  gap: var(--mantine-spacing-xl);
+  align-items: center;
+  padding: 0 var(--mantine-spacing-xl);
+  margin-bottom: var(--mantine-spacing-md);
+}
+
+.headerCell {
+  font-family: var(--mantine-font-family);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mantine-color-black);
+}
+
+.cellCenter {
+  text-align: center;
+}
+
+.cellLeft {
+  text-align: left;
+}
+
+.listScroll {
+  max-height: calc(100vh - 240px);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 0 var(--mantine-spacing-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-xl);
+}
+
+.listScroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.listScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.listScroll::-webkit-scrollbar-thumb {
+  background: var(--mantine-color-gray-3);
+  border-radius: 10px;
+}
+
+.alertCard {
+  background-color: var(--mantine-color-white);
+  border: 1px solid var(--mantine-color-gray-2);
+  padding: var(--mantine-spacing-xl);
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.alertCard:hover {
+  box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.12);
+  border-color: rgba(62, 65, 124, 0.3);
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1fr 0.8fr 100px;
+  gap: var(--mantine-spacing-xl);
+  align-items: center;
+}
+
+.alertTitleContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.alertTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alertChevron {
+  color: rgba(62, 65, 124, 0.6);
+  transition: transform 0.2s ease;
+}
+
+.alertCard:hover .alertChevron {
+  transform: translateX(-4px);
+}
+
+.alertTitle {
+  font-weight: 600;
+  font-size: var(--mantine-font-size-md);
+  color: #3e417c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.alertDesc {
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+  color: var(--mantine-color-gray-6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 24px;
+}
+
+.username {
+  font-size: var(--mantine-font-size-md);
+  font-weight: 600;
+  color: var(--mantine-color-dark-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.date {
+  font-size: var(--mantine-font-size-md);
+  font-weight: 600;
+  color: var(--mantine-color-gray-6);
+}
+
+.actionsContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.editAction {
+  color: var(--mantine-color-blue-8);
+  transition: all 0.2s ease;
+}
+
+.editAction:hover {
+  background-color: var(--mantine-color-blue-0);
+}
+
+.deleteAction {
+  color: var(--mantine-color-gray-5);
+  transition: all 0.2s ease;
+}
+
+.deleteAction:hover {
+  color: var(--mantine-color-red-6);
+  background-color: var(--mantine-color-red-0);
+}

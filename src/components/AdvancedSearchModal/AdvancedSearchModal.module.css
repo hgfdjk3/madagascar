@@ -1,0 +1,206 @@
+.modalContent {
+  background-color: var(--mantine-color-white);
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 120px);
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--mantine-spacing-md);
+  background-color: #565996;
+  color: var(--mantine-color-white);
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  flex-direction: row-reverse;
+}
+
+.headerActions {
+  display: flex;
+  gap: var(--mantine-spacing-xs);
+}
+
+.iconBtn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: var(--mantine-radius-md);
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconBtn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.headerTitle {
+  font-weight: bold;
+  font-size: 24px;
+  letter-spacing: -0.025em;
+  margin-right: var(--mantine-spacing-md);
+}
+
+.modalBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.databaseSection {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-md);
+}
+
+.dbLabel {
+  font-size: var(--mantine-font-size-sm);
+  font-weight: bold;
+  color: var(--mantine-color-primary-9);
+  white-space: nowrap;
+}
+
+.dbButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dbButtonActive {
+  background-color: #3e417c;
+  color: var(--mantine-color-white);
+  border: 1px solid #3e417c;
+  border-radius: var(--mantine-radius-md);
+  padding: 6px 24px;
+  font-weight: bold;
+  box-shadow: var(--mantine-shadow-sm);
+}
+
+.dbButton {
+  background-color: var(--mantine-color-white);
+  color: #3e417c;
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: var(--mantine-radius-md);
+  padding: 6px 24px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.dbButton:hover {
+  background-color: #e8f7f7;
+}
+
+.metadataSection {
+  background-color: #f8f9fa;
+  border: 1px solid var(--mantine-color-black);
+  border-radius: var(--mantine-radius-xl);
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--mantine-spacing-md);
+}
+
+.metaItem {
+  flex: 1;
+  min-width: 180px;
+}
+
+.metaLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  color: #3e417c;
+  margin-bottom: 6px;
+  margin-right: 4px;
+}
+
+.metaInput, .metaSelect {
+  width: 100%;
+  background-color: var(--mantine-color-white);
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: var(--mantine-radius-md);
+  padding: 8px 12px;
+  font-size: var(--mantine-font-size-sm);
+  height: 40px;
+}
+
+.metaSelect {
+  appearance: none;
+}
+
+.metaCheckboxContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+}
+
+.metaCheckboxLabel {
+  font-size: var(--mantine-font-size-sm);
+  font-weight: bold;
+  color: var(--mantine-color-gray-7);
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+}
+
+.modalFooter {
+  padding: 24px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  background-color: var(--mantine-color-white);
+  border-top: 1px solid var(--mantine-color-gray-1);
+  gap: var(--mantine-spacing-md);
+}
+
+.saveSearchBtn {
+  width: 144px;
+  height: 40px;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--mantine-color-white);
+  color: #3e417c;
+  border: 1px solid rgba(62, 65, 124, 0.2);
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+  box-shadow: var(--mantine-shadow-sm);
+}
+
+.saveSearchBtn:hover {
+  background-color: rgba(62, 65, 124, 0.05);
+}
+
+.letsSearchBtn {
+  width: 144px;
+  height: 40px;
+  background-color: #565996;
+  color: var(--mantine-color-white);
+  border-radius: var(--mantine-radius-md);
+  border: none;
+  font-weight: bold;
+  font-size: var(--mantine-font-size-sm);
+  box-shadow: var(--mantine-shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.letsSearchBtn:hover {
+  background-color: #3e417c;
+}
